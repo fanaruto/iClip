@@ -1,8 +1,8 @@
 # iClip — macOS 剪切板 / 剪贴板历史管理工具（兼容 Windows 10/11）
 
-> **纯原生 Swift（macOS）与 Rust Win32（Windows）打造的液态玻璃剪切板与灵感待办工作台**｜安装包仅 **1.2–4.7 MB**、待机 **0.00% CPU**、完全离线加密、全部核心功能免费无订阅。
+> **纯原生 Swift（macOS）与 Rust Win32（Windows）打造的液态玻璃剪切板与灵感待办工作台**｜安装包仅 **1.2–5.6 MB**、待机 **0.00% CPU**、完全离线加密、全部核心功能免费无订阅。
 >
-> **[官方网站与在线交互体验](https://app.webfooo.com/iClip)** · **[6 款 macOS 剪切板对比指南](https://app.webfooo.com/iClip/macos-clipboard)** · **[v3.5.1 实机使用教程](https://app.webfooo.com/iClip/guide)** · **[Releases 最新下载](https://github.com/fanaruto/iClip/releases/latest)**
+> **[中文官网](https://app.webfooo.com/iClip)** · **[English Site](https://app.webfooo.com/iClip/en)** · **[6 款 macOS 剪切板对比](https://app.webfooo.com/iClip/macos-clipboard)** · **[Paste 免费替代](https://app.webfooo.com/iClip/paste-alternative)** · **[实机教程](https://app.webfooo.com/iClip/guide)** · **[Releases 下载](https://github.com/fanaruto/iClip/releases/latest)**
 
 按下 **`⌥V`**（macOS）或 **`Alt+V`**（Windows），系统级液态玻璃剪切板面板在你的**鼠标光标旁 0ms 零失焦滑落**——原输入框与微信/飞书搜索框全程不关闭；选中回车或按 **`⌘1–9`** 直接落字，随时按 **`⌘E` / `Ctrl+E`** 一键切回极简纯净模式。
 
@@ -39,7 +39,9 @@
    连续截图自动聚合成 3 列圆角相册并智能避让放大预览；按 `Space` 触发 120Hz GPU 大屏预览，按 `T` 离线调用系统级 VisionKit 实况划字，按 `E` 原位液态玻璃标注箭头与红框。
 3. **全库本地静态加密、投屏自动隐身与双向 AI 隐私替身**
    历史记录与截图 100% 本地离线存储（AES-256-GCM 硬件静态加密），无账号、无云端上传、无统计埋点；腾讯会议 / Zoom 共享屏幕自动隐身；发往大模型前按 `⇧↵` 自动替换为安全隐私替身，复制回复后一键无损还原真值。
-4. **双端 1:1 纯原生体验 + 独立待办 AI MCP 闭环**
+4. **三边贴边停靠、贴底胶片带与快速翻译伴生浮卡（v3.6.0 新增）**
+   拖动面板靠向左/右屏边即贴边成全高侧栏，拖向底边或程序坞化身为 152pt 超薄原生液态玻璃横向胶片带；选中外文或中文呼出剪贴板时自动伴生中英快速翻译浮卡，零切窗一键直贴。
+5. **双端 1:1 纯原生体验 + 独立待办 AI MCP 闭环**
    macOS 纯 Swift + Windows 纯 Rust 双端一致体验，待机 0.00% CPU；内置 `⌥X` 独立原生待办（离线自然语言解析 + 9 大标准 MCP 工具一键对接本机 AI 客户端）与 `⌥A` 窗口磁吸截图，按 `⌘E` 可随时一键回归最安静的纯剪贴板。
 
 ---
@@ -50,7 +52,7 @@
 
 | 对比维度 | **iClip** | Paste | Raycast | Maccy | EcoPaste |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **原生架构与体积** | Swift / Rust 纯原生（1.2–4.7 MB） | 原生（体量较大） | 综合启动器（占用偏高） | Swift 轻量原生 | Tauri / WebView |
+| **原生架构与体积** | Swift / Rust 纯原生（1.2–5.6 MB） | 原生（体量较大） | 综合启动器（占用偏高） | Swift 轻量原生 | Tauri / WebView |
 | **唤起是否抢焦点** | **0ms 零失焦直贴** | 抢占焦点 | 抢占焦点 | 抢占焦点 | 抢占焦点 |
 | **截图相册与实况 OCR** | **3 列避让相册 + 聊天图直显 + 实况 OCR/批注** | 底部横向卡片 | 单列小预览 | 无相册与 OCR | 支持卡片与插件 OCR |
 | **隐私与安全能力** | **AES-256-GCM 加密 + 投屏隐身 + AI 隐私替身** | 侧重 iCloud 同步 | 基础忽略名单 | 基础忽略名单 | 本地存储 |
@@ -89,14 +91,14 @@
 
 ## English Overview
 
-**iClip** is a fast, native, offline-first **macOS & Windows clipboard manager** built with pure **Swift (macOS Liquid Glass)** and **Rust Win32 (Windows 10/11)** — zero Electron overhead, 1.2–4.7 MB binary size, and 0.00% idle CPU usage.
+**iClip** is a fast, native, offline-first **macOS & Windows clipboard manager** built with pure **Swift (macOS Liquid Glass)** and **Rust Win32 (Windows 10/11)** — zero Electron overhead, 1.2–5.6 MB binary size, and 0.00% idle CPU usage.
 
 - **Zero-Focus-Loss Pasting (`⌥V` / `Alt+V`)**: Pops up right beside your cursor without stealing focus from search bars or popovers.
 - **Visual Screenshot Grid & Offline Live Text OCR**: 3-column smart-avoidance image gallery, GPU HeroZoom preview (`Space`), native VisionKit OCR (`T`), and inline annotation (`E`).
 - **Zero-Trust Privacy**: Full local AES-256-GCM encryption, automatic screen-sharing stealth mode, AI prompt secret redaction, and 5-second burn-after-paste (`⌘B`).
 - **Free Alternative to Paste, Maccy & Raycast Clipboard**: Includes built-in 3-step local history migration from Paste, Maccy, Raycast, and Alfred.
 
-Website: **https://app.webfooo.com/iClip**
+Website: **[https://app.webfooo.com/iClip/en](https://app.webfooo.com/iClip/en)** (EN) · **[https://app.webfooo.com/iClip](https://app.webfooo.com/iClip)** (ZH)
 
 ---
 
