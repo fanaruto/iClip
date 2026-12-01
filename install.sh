@@ -45,8 +45,26 @@ if [ ! -x "$APP_SRC/Contents/MacOS/iClip" ] && [ ! -x "$APP_SRC/Contents/MacOS/Q
   exit 1
 fi
 
+iclip_sig_identity() {
+  _app="$1"
+  if [ ! -d "$_app" ]; then
+    printf ""
+    return 0
+  fi
+  _raw="$(codesign -dv "$_app" 2>&1 || true)"
+  _auth="$(printf "%s\n" "$_raw" | grep -E '^(Authority=|TeamIdentifier=)' | LC_ALL=C sort | tr '\n' '|')"
+  if [ -n "$_auth" ]; then
+    printf "cert|%s" "$_auth"
+  else
+    _adhoc="$(printf "%s\n" "$_raw" | grep -E '^(Signature=|CDHash=)' | LC_ALL=C sort | tr '\n' '|')"
+    printf "adhoc|%s" "$_adhoc"
+  fi
+}
+
 xattr -cr "$APP_SRC" 2>/dev/null || true
-codesign --force --deep --identifier com.iclip.clipboard --sign - "$APP_SRC" >/dev/null 2>&1 || true
+if ! codesign --verify --deep --strict "$APP_SRC" >/dev/null 2>&1; then
+  codesign --force --deep --identifier com.iclip.clipboard --sign - "$APP_SRC" >/dev/null 2>&1 || true
+fi
 
 if [ -w "/Applications" ] && [ ! -L "/Applications" ]; then
   DEST_DIR="/Applications"
@@ -60,11 +78,20 @@ else
 fi
 TARGET_APP="$DEST_DIR/iClip.app"
 
+OLD_SIG_ID="$(iclip_sig_identity "$TARGET_APP")"
+NEW_SIG_ID="$(iclip_sig_identity "$APP_SRC")"
+
 if pgrep -x "iClip" >/dev/null 2>&1 || pgrep -x "QingJian" >/dev/null 2>&1; then
   printf "  \033[36m•\033[0m 正在平滑更新运行中的 iClip（历史记录完整保留）...\n"
   killall "iClip" 2>/dev/null || true
   killall "QingJian" 2>/dev/null || true
   sleep 0.6
+fi
+
+if [ -n "$OLD_SIG_ID" ] && [ -n "$NEW_SIG_ID" ] && [ "$OLD_SIG_ID" != "$NEW_SIG_ID" ]; then
+  printf "  \033[33m!\033[0m 检测到签名身份变化，正在清理旧版失效授权残留（避免系统设置假勾选）...\n"
+  tccutil reset Accessibility com.iclip.clipboard >/dev/null 2>&1 || true
+  tccutil reset ScreenCapture com.iclip.clipboard >/dev/null 2>&1 || true
 fi
 
 rm -rf "$TARGET_APP"
